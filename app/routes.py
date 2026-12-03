@@ -87,12 +87,14 @@ def search_transactions():
         cursor = connection.cursor()
 
         query = (
-            f"SELECT * FROM transactions "
-            f"WHERE merchant LIKE '%{merchant}%' "
-            f"ORDER BY id"
+            "SELECT * FROM transactions "
+            "WHERE merchant LIKE ? "
+            "ORDER BY id"
         )
 
-        cursor.execute(query)
+        merchant_pattern = f"%{merchant}%"
+
+        cursor.execute(query, (merchant_pattern,))
 
         transactions = [
             dict(row) for row in cursor.fetchall()
