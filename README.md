@@ -13,6 +13,14 @@ organization. This repository contains a lightweight
 transaction API designed to demonstrate a standardized,
 developer-centric software security operating model.
 
+
+## Architecture and Engineering Validation
+
+- [Reference Architecture](ARCHITECTURE.md) — Design principles, architectural decisions, enterprise adoption strategy and success metrics.
+
+- [Preparation and Validation Record](PREPARATION.md) — Implementation evidence, troubleshooting, validation boundaries and official product references.
+
+
 ## Objectives
 
 - Integrate security into existing developer workflows.
@@ -61,8 +69,8 @@ developer-centric software security operating model.
 - [x] CodeQL integration
 - [x] Initial CodeQL security baseline
 - [x] Repository merge protection configured
-- [ ] Merge protection effectiveness validatedn
-- [ ] AI-assisted remediation validation
+- [x] Merge protection effectiveness validatedn
+- [x] AI-assisted remediation validation
 
 ## Disclaimer
 
