@@ -60,7 +60,8 @@ developer-centric software security operating model.
 - [x] Continuous integration
 - [x] CodeQL integration
 - [x] Initial CodeQL security baseline
-- [ ] Risk-based merge protection
+- [x] Repository merge protection configured
+- [ ] Merge protection effectiveness validatedn
 - [ ] AI-assisted remediation validation
 
 ## Disclaimer
