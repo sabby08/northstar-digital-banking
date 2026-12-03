@@ -1,5 +1,6 @@
-
 # Northstar Digital Banking
+
+[![Continuous Integration](https://github.com/sabby08/northstar-digital-banking/actions/workflows/ci.yml/badge.svg)](https://github.com/sabby08/northstar-digital-banking/actions/workflows/ci.yml)
 
 A reference implementation of developer-centric
 application security and secure software delivery
@@ -32,12 +33,12 @@ developer-centric software security operating model.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | / | Service information |
-| GET | /health | Service health |
-| GET | /api/transactions | List transactions |
-| GET | /api/transactions?category=Groceries | Filter transactions |
+| Method | Endpoint                             | Description         |
+| ------ | ------------------------------------ | ------------------- |
+| GET    | /                                    | Service information |
+| GET    | /health                              | Service health      |
+| GET    | /api/transactions                    | List transactions   |
+| GET    | /api/transactions?category=Groceries | Filter transactions |
 
 ## Local Development
 
@@ -56,7 +57,7 @@ developer-centric software security operating model.
 - [x] Transaction API implementation
 - [x] Synthetic transaction database
 - [x] Automated regression tests
-- [ ] Continuous integration
+- [x] Continuous integration
 - [ ] CodeQL integration
 - [ ] Risk-based merge protection
 - [ ] AI-assisted remediation validation
