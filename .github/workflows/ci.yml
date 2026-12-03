@@ -1,0 +1,54 @@
+
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Functional Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run regression tests
+        run: python -m pytest -v --tb=short
+
+      - name: Publish validation summary
+        if: success()
+        run: |
+          echo "## Functional Validation" >> "$GITHUB_STEP_SUMMARY"
+          echo "All regression tests passed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Northstar Transaction API successfully validated." >> "$GITHUB_STEP_SUMMARY"

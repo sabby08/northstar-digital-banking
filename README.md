@@ -26,7 +26,7 @@ developer-centric software security operating model.
 - Flask
 - SQLite
 - Pytest
-- GitHub Actions (planned)
+- GitHub Actions (continuous integration)
 - CodeQL (planned)
 - Copilot Autofix (planned)
 
