@@ -122,3 +122,28 @@ def test_search_transactions_missing_parameter(client):
     response = client.get("/api/transactions/search")
 
     assert response.status_code == 400
+
+def test_search_transactions_with_apostrophe(client):
+    response = client.get(
+        "/api/transactions/search",
+        query_string={"merchant": "O'Connor"}
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["count"] == 0
+
+
+def test_search_transactions_preserves_partial_matching(client):
+    response = client.get(
+        "/api/transactions/search",
+        query_string={"merchant": "Harbour"}
+    )
+
+    assert response.status_code == 200
+
+    data = response.get_json()
+
+    assert data["count"] == 1
+    assert data["transactions"][0]["merchant"] == (
+        "Harbour Coffee"
+    )
