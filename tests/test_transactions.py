@@ -80,3 +80,45 @@ def test_category_with_special_characters(client):
 
     assert response.status_code == 200
     assert response.get_json()["count"] == 0
+
+
+def test_search_transactions_by_merchant(client):
+    response = client.get(
+        "/api/transactions/search",
+        query_string={"merchant": "Coffee"}
+    )
+
+    assert response.status_code == 200
+
+    data = response.get_json()
+
+    assert data["count"] == 1
+    assert data["transactions"][0]["merchant"] == (
+        "Harbour Coffee"
+    )
+
+
+def test_search_transactions_partial_match(client):
+    response = client.get(
+        "/api/transactions/search",
+        query_string={"merchant": "Northstar"}
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["count"] == 1
+
+
+def test_search_transactions_no_results(client):
+    response = client.get(
+        "/api/transactions/search",
+        query_string={"merchant": "Unknown Merchant"}
+    )
+
+    assert response.status_code == 200
+    assert response.get_json()["count"] == 0
+
+
+def test_search_transactions_missing_parameter(client):
+    response = client.get("/api/transactions/search")
+
+    assert response.status_code == 400

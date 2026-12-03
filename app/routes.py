@@ -64,3 +64,32 @@ def list_transactions():
         "count": len(transactions),
         "transactions": transactions
     })
+
+
+@api.get("/api/transactions/search")
+def search_transactions():
+    merchant = request.args.get("merchant", "").strip()
+
+    if not merchant:
+        return jsonify({
+            "error": "Merchant search term is required"
+        }), 400
+
+    with closing(
+        get_connection(current_app.config["DATABASE"])
+    ) as connection:
+
+        query = (
+            f"SELECT * FROM transactions "
+            f"WHERE merchant LIKE '%{merchant}%' "
+            f"ORDER BY id"
+        )
+
+        rows = connection.execute(query).fetchall()
+
+    transactions = [dict(row) for row in rows]
+
+    return jsonify({
+        "count": len(transactions),
+        "transactions": transactions
+    })
