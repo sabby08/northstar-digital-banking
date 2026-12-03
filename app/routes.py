@@ -1,5 +1,6 @@
 
 from contextlib import closing
+import sqlite3
 
 from flask import (
     Blueprint,
@@ -66,18 +67,24 @@ def list_transactions():
     })
 
 
+
 @api.get("/api/transactions/search")
 def search_transactions():
-    merchant = request.args.get("merchant", "").strip()
+    merchant = request.args.get("merchant", "")
 
-    if not merchant:
+    if not merchant.strip():
         return jsonify({
             "error": "Merchant search term is required"
         }), 400
 
-    with closing(
-        get_connection(current_app.config["DATABASE"])
-    ) as connection:
+    connection = sqlite3.connect(
+        current_app.config["DATABASE"]
+    )
+
+    connection.row_factory = sqlite3.Row
+
+    try:
+        cursor = connection.cursor()
 
         query = (
             f"SELECT * FROM transactions "
@@ -85,11 +92,17 @@ def search_transactions():
             f"ORDER BY id"
         )
 
-        rows = connection.execute(query).fetchall()
+        cursor.execute(query)
 
-    transactions = [dict(row) for row in rows]
+        transactions = [
+            dict(row) for row in cursor.fetchall()
+        ]
 
-    return jsonify({
-        "count": len(transactions),
-        "transactions": transactions
-    })
+        return jsonify({
+            "count": len(transactions),
+            "transactions": transactions
+        })
+
+    finally:
+        connection.close()
+
