@@ -28,7 +28,7 @@ developer-centric software security operating model.
 - SQLite
 - Pytest
 - GitHub Actions (continuous integration)
-- CodeQL (planned)
+- CodeQL (automated static analysis)
 - Copilot Autofix (planned)
 
 ## API Endpoints
@@ -58,7 +58,8 @@ developer-centric software security operating model.
 - [x] Synthetic transaction database
 - [x] Automated regression tests
 - [x] Continuous integration
-- [ ] CodeQL integration
+- [x] CodeQL integration
+- [x] Initial CodeQL security baseline
 - [ ] Risk-based merge protection
 - [ ] AI-assisted remediation validation
 
